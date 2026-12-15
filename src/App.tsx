@@ -42,6 +42,10 @@ import { clearStoredAiToken, runAISearch, type AISearchResult, type AISearchStat
 
 
 
+function scrollToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+}
+
 export function App() {
   const { profile, signOut } = useAccount();
   const [isAccountAdminOpen, setIsAccountAdminOpen] = useState(false);
@@ -247,7 +251,7 @@ export function App() {
     setAiSearchStatus('pending');
     setAiSearchElapsedSeconds(0);
     setWebSearchStatus('pending');
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    scrollToTop();
   };
 
   useAndroidBack(() => {
@@ -270,6 +274,7 @@ export function App() {
   });
 
   const handleSearchSubmit = () => {
+    scrollToTop();
     void loadData(undefined, true);
     resetAiRequests();
     if (searchInput.trim()) logSearch('search');
@@ -296,6 +301,7 @@ export function App() {
   const handleAiSearchSubmit = async () => {
     const query = searchInput.trim();
     if (!query) return;
+    scrollToTop();
     resetAiRequests();
     const version = requestVersion.current;
     const controller = new AbortController();
@@ -373,6 +379,7 @@ export function App() {
 
   // Quick Tag Click
   const handleSelectTag = (tag: string) => {
+    scrollToTop();
     resetAiRequests();
     if (tag.trim()) logSearch('search');
     setIsAiSearchMode(false);
